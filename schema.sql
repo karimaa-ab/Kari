@@ -30,3 +30,28 @@ CREATE TABLE vehicule (
     CONSTRAINT chk_prix_vehicule
     CHECK (prix_jour_centimes BETWEEN 20000 AND 80000)
 );
+
+-- creation de la table reservation
+CREATE TABLE reservation(
+    ref VARCHAR(10) PRIMARY KEY, 
+    telephone_client VARCHAR(20) NOT NULL,
+    immatriculation VARCHAR(20) NOT NULL,
+    date_debut DATE NOT NULL, 
+    date_fin DATE NOT NULL, 
+    prix_jour_centimes INT NOT NULL,
+    caution_centimes INT NOT NULL, 
+    statut VARCHAR(20)  NOT NULL DEFAULT 'en_attente',
+    date_creation DATE NOT NULL DEFAULT (CURRENT_DATE),
+    note TEXT, 
+
+    CONSTRAINT fk_reservation_client FOREIGN KEY (telephone_client) REFERENCES client(telephone), 
+    CONSTRAINT fk_reservation_vehicule FOREIGN KEY (immatriculation) REFERENCES vehicule(immatriculation), 
+    CONSTRAINT chk_dates_reservation 
+    CHECK (date_fin > date_debut), 
+    CONSTRAINT chk_prix_reservation 
+    CHECK (prix_jour_centimes BETWEEN 20000 AND 80000), 
+    CONSTRAINT chk_caution_reservation 
+    CHECK (caution_centimes BETWEEN 0 AND 500000), 
+    CONSTRAINT chk_statut_reservation 
+    CHECK (statut IN ('en_attente', 'confirmee', 'en_cours', 'terminee', 'annulee'))
+);
