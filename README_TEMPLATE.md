@@ -34,7 +34,7 @@ SGBD choisi : *MySQL x.x / PostgreSQL x.x*
 
 ### ERD
 
-![ERD](docs/erd.png)
+![ERD](erd-screenshot/erd.png)
 
 *Si une relation N:N apparaît entre client et véhicule, expliquez ici le rôle de la table pivot.*
 
