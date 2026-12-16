@@ -11,10 +11,10 @@ create table client (
     email VARCHAR(150), ville VARCHAR(100), 
     date_permis DATE,
     source VARCHAR(50),
-    remarque TEXT
+    remarque TEXT,
+
+    CONSTRAINT uq_client_telephone UNIQUE (telephone)
 );
-ALTER TABLE client
-ADD CONSTRAINT uq_client_telephone UNIQUE (telephone);
 
 -- creation de la table vehicule
 CREATE TABLE vehicule ( 
@@ -28,7 +28,7 @@ CREATE TABLE vehicule (
     kilometrage INT NOT NULL,
 
     CONSTRAINT chk_prix_vehicule
-    CHECK (prix_jour_centimes BETWEEN 20000 AND 80000)
+    CHECK (prix_jour_centimes BETWEEN 20000 AND 80000),
 );
 
 -- creation de la table reservation
@@ -45,7 +45,7 @@ CREATE TABLE reservation(
     note TEXT, 
 
     CONSTRAINT fk_reservation_client FOREIGN KEY (telephone_client) REFERENCES client(telephone), 
-    CONSTRAINT fk_reservation_vehicule FOREIGN KEY (immatriculation) REFERENCES vehicule(immatriculation), 
+    CONSTRAINT fk_reservation_vehicule FOREIGN KEY (immatriculation) REFERENCES vehicule(immatriculation) ON DELETE RESTRICT, 
     CONSTRAINT chk_dates_reservation 
     CHECK (date_fin > date_debut), 
     CONSTRAINT chk_prix_reservation 
@@ -53,7 +53,9 @@ CREATE TABLE reservation(
     CONSTRAINT chk_caution_reservation 
     CHECK (caution_centimes BETWEEN 0 AND 500000), 
     CONSTRAINT chk_statut_reservation 
-    CHECK (statut IN ('en_attente', 'confirmee', 'en_cours', 'terminee', 'annulee'))
+    CHECK (statut IN ('en_attente', 'confirmee', 'en_cours', 'terminee', 'annulee')),
+    CONSTRAINT uq_client_date
+    UNIQUE (telephone_client, date_debut)
 );
 
 --creation du tableau paiement
@@ -64,8 +66,8 @@ CREATE TABLE paiement(
     montant_centimes INT NOT NULL, 
     mode VARCHAR(20) NOT NULL, 
 
-    CONSTRAINT fk_paiement_reservation 
-    FOREIGN KEY (ref_reservation) REFERENCES reservation(ref),
+    CONSTRAINT fk_paiement_reservation
+    FOREIGN KEY (ref_reservation) REFERENCES reservation(ref) ON DELETE CASCADE,
     CONSTRAINT chk_montant_paiement 
     CHECK (montant_centimes > 0), 
     CONSTRAINT chk_mode_paiement  
