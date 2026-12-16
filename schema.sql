@@ -71,3 +71,18 @@ CREATE TABLE paiement(
     CONSTRAINT chk_mode_paiement  
     CHECK (mode IN ('especes', 'carte', 'virement'))
 );
+
+-- creation du tableau entetien
+CREATE TABLE entretien(
+    ref VARCHAR(10) PRIMARY KEY, 
+    immatriculation VARCHAR(20) NOT NULL, 
+    type VARCHAR(100) NOT NULL, 
+    date_prevue DATE NOT NULL, 
+    date_realisee DATE, 
+    cout_centimes INT NOT NULL, 
+    detail TEXT, 
+
+    CONSTRAINT fk_entretien_vehicule 
+    FOREIGN KEY (immatriculation) REFERENCES vehicule(immatriculation), 
+    CONSTRAINT chk_cout_entretien CHECK (cout_centimes >= 0)
+); 
