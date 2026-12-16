@@ -8,7 +8,8 @@ create table client (
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL, 
     telephone VARCHAR(20) NOT NULL,
-    email VARCHAR(150), ville VARCHAR(100), 
+    email VARCHAR(150),
+    ville VARCHAR(100), 
     date_permis DATE,
     source VARCHAR(50),
     remarque TEXT,
@@ -28,7 +29,7 @@ CREATE TABLE vehicule (
     kilometrage INT NOT NULL,
 
     CONSTRAINT chk_prix_vehicule
-    CHECK (prix_jour_centimes BETWEEN 20000 AND 80000),
+    CHECK (prix_jour_centimes BETWEEN 20000 AND 80000)
 );
 
 -- creation de la table reservation
