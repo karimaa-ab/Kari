@@ -55,3 +55,19 @@ CREATE TABLE reservation(
     CONSTRAINT chk_statut_reservation 
     CHECK (statut IN ('en_attente', 'confirmee', 'en_cours', 'terminee', 'annulee'))
 );
+
+--creation du tableau paiement
+CREATE TABLE paiement(
+    ref VARCHAR(10) PRIMARY KEY, 
+    ref_reservation VARCHAR(10) NOT NULL,
+    date_paiement DATE NOT NULL, 
+    montant_centimes INT NOT NULL, 
+    mode VARCHAR(20) NOT NULL, 
+
+    CONSTRAINT fk_paiement_reservation 
+    FOREIGN KEY (ref_reservation) REFERENCES reservation(ref),
+    CONSTRAINT chk_montant_paiement 
+    CHECK (montant_centimes > 0), 
+    CONSTRAINT chk_mode_paiement  
+    CHECK (mode IN ('especes', 'carte', 'virement'))
+);
