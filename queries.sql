@@ -23,5 +23,9 @@ GROUP BY MONTH(date_paiement);
 SELECT * FROM client c
 LEFT JOIN reservation r
     ON c.telephone = r.telephone_client
-WHERE r.telephone_client IS NULL;    
+WHERE r.telephone_client IS NULL;  
 
+-- Requête 4 : véhicules dont le prix_jour dépasse la moyenne
+
+SELECT * FROM vehicule
+WHERE prix_jour_centimes > ( SELECT AVG(prix_jour_centimes) FROM vehicule );
