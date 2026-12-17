@@ -15,3 +15,6 @@ JOIN vehicule v
 JOIN client c
     ON c.telephone = r.telephone_client  WHERE c.telephone = '0678901207';
 
+-- Requête 3 : chiffre d'affaires par mois
+SELECT MONTH(date_paiement), SUM(montant_centimes) FROM paiement 
+GROUP BY MONTH(date_paiement);
