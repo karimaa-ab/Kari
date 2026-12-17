@@ -7,3 +7,11 @@ LEFT JOIN reservation r
     AND r.statut <> 'annulee'
 WHERE r.ref IS NULL;
 
+-- Requête 2 : réservations d'un client avec modèle et immatriculation
+
+SELECT r.date_debut , r.date_fin , r.immatriculation , r.telephone_client, r.ref, v.modele FROM reservation r
+JOIN vehicule v
+    ON r.immatriculation = v.immatriculation
+JOIN client c
+    ON c.telephone = r.telephone_client  WHERE c.telephone = '0678901207';
+
