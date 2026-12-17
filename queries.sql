@@ -49,3 +49,9 @@ JOIN reservation r
 JOIN vehicule v
     ON r.immatriculation = v.immatriculation 
 GROUP BY v.immatriculation, v.modele;
+
+-- Requête 9 : entretiens prévus dans 30 jours 
+
+SELECT * FROM entretien
+WHERE date_prevue >= CURDATE() 
+AND date_prevue <= DATE_ADD(CURDATE(), INTERVAL 30 DAY);
