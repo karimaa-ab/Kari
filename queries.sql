@@ -18,3 +18,10 @@ JOIN client c
 -- Requête 3 : chiffre d'affaires par mois
 SELECT MONTH(date_paiement), SUM(montant_centimes) FROM paiement 
 GROUP BY MONTH(date_paiement);
+
+-- Requête 4 :clients sans réservation avec LEFT JOIN
+SELECT * FROM client c
+LEFT JOIN reservation r
+    ON c.telephone = r.telephone_client
+WHERE r.telephone_client IS NULL;    
+
