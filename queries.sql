@@ -25,7 +25,18 @@ LEFT JOIN reservation r
     ON c.telephone = r.telephone_client
 WHERE r.telephone_client IS NULL;  
 
--- Requête 4 : véhicules dont le prix_jour dépasse la moyenne
+-- Requête 5 : véhicules dont le prix_jour dépasse la moyenne
 
 SELECT * FROM vehicule
 WHERE prix_jour_centimes > ( SELECT AVG(prix_jour_centimes) FROM vehicule );
+
+-- Requête 6 :réservations par statut avec GROUP BY
+
+SELECT statut ,COUNT(*) FROM reservation GROUP BY statut ;
+
+-- Requête 7 : Clients ayant plus de 2 réservations avec HAVING
+SELECT r.telephone_client, COUNT(*) AS nombre_reservations FROM reservation r
+JOIN client c
+    ON c.telephone = r.telephone_client  
+GROUP BY r.telephone_client 
+HAVING COUNT(*) > 2;        
