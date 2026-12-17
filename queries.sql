@@ -55,3 +55,12 @@ GROUP BY v.immatriculation, v.modele;
 SELECT * FROM entretien
 WHERE date_prevue >= CURDATE() 
 AND date_prevue <= DATE_ADD(CURDATE(), INTERVAL 30 DAY);
+
+-- Requête 10 : top 3 des véhicules les plus loués avec LIMIT
+
+SELECT v.immatriculation, v.modele, COUNT(r.ref) AS nombre_reservations FROM vehicule v
+JOIN reservation r
+    ON v.immatriculation = r.immatriculation
+GROUP BY v.immatriculation, v.modele
+ORDER BY nombre_reservations DESC
+LIMIT 3;
