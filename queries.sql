@@ -40,3 +40,12 @@ JOIN client c
     ON c.telephone = r.telephone_client  
 GROUP BY r.telephone_client 
 HAVING COUNT(*) > 2;        
+
+-- Requête 8 : total encaissé par véhicule
+
+SELECT v.immatriculation, v.modele, SUM(p.montant_centimes) FROM paiement p
+JOIN reservation r 
+    ON p.ref_reservation = r.ref
+JOIN vehicule v
+    ON r.immatriculation = v.immatriculation 
+GROUP BY v.immatriculation, v.modele;
