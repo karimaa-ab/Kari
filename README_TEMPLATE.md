@@ -141,8 +141,7 @@ Solution : Réalisation et exécution progressive des requêtes sur la base de d
 
 ## 10. Captures
 
-Les captures d'écran suivantes seront ajoutées :
-
+Les captures d'écran suivantes sont ajoutées :
 - Diagramme ERD.
 - Résultats des requêtes métier.
 - Message d'erreur lors de l'insertion d'une immatriculation en double.
